@@ -1,0 +1,120 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Kuru Kalan | Smart Paddy Storage</title>
+
+    <!-- LINK EXTERNAL CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header class="gov-header">
+      <h1>🌾 Kuru Kalan</h1>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="book.html">Book a Slot</a>
+        <a href="admin-login.html">Admin Login</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <!-- HERO CAROUSEL -->
+    <section class="hero">
+      <div class="slide active">
+        <img
+          src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9"
+        />
+        <div class="hero-text">
+          <h2>Secure • Smart • Solar Powered Paddy Storage</h2>
+          <a class="btn">Book Storage Now</a>
+        </div>
+      </div>
+
+      <div class="slide">
+        <img
+          src="https://images.unsplash.com/photo-1500382017468-9049fed747ef"
+        />
+        <div class="hero-text">
+          <h2>Modern Agriculture Storage Solutions</h2>
+        </div>
+      </div>
+
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b" />
+        <div class="hero-text">
+          <h2>IoT Enabled Smart Monitoring</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+      <h2>Storage Container Features</h2>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <img
+            src="https://images.unsplash.com/photo-1509395176047-4a66953fd231"
+          />
+          <h3>Solar Powered Design</h3>
+          <p>100% renewable energy system for eco-friendly storage.</p>
+        </div>
+
+        <div class="feature-card">
+          <img
+            src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc"
+          />
+          <h3>IoT Temperature Monitoring</h3>
+          <p>Real-time monitoring of temperature & humidity.</p>
+        </div>
+
+        <div class="feature-card">
+          <img
+            src="https://images.unsplash.com/photo-1558002038-1055907df827"
+          />
+          <h3>Secure Locking System</h3>
+          <p>Advanced safety lock with access control.</p>
+        </div>
+
+        <div class="feature-card">
+          <img
+            src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6"
+          />
+          <h3>Rat Repeller System</h3>
+          <p>Ultrasonic pest protection system.</p>
+        </div>
+
+        <div class="feature-card">
+          <img
+            src="https://images.unsplash.com/photo-1518770660439-4636190af475"
+          />
+          <h3>Grain Outlet Valve</h3>
+          <p>Controlled grain discharge mechanism.</p>
+        </div>
+
+        <div class="feature-card">
+          <img
+            src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"
+          />
+          <h3>Portable Structure</h3>
+          <p>Easy transport and installation.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>© 2026 Government Agriculture Department | Tamil Nadu</footer>
+
+    <!-- CAROUSEL SCRIPT -->
+    <script>
+      let slides = document.querySelectorAll(".slide");
+      let i = 0;
+
+      setInterval(() => {
+        slides[i].classList.remove("active");
+        i = (i + 1) % slides.length;
+        slides[i].classList.add("active");
+      }, 4000);
+    </script>
+  </body>
+</html>

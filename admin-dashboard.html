@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Admin Dashboard - Smart Paddy Storage</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="gov-header">
+      <h1>🌾 Kuru Kalan</h1>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="book.html">Book a Slot</a>
+        <a href="admin-login.html">Admin Login</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <div class="admin-container">
+      <!-- Container Stats Cards -->
+      <div class="stats-row">
+        <div class="stat-card" id="totalContainers">
+          <h3>Total Containers</h3>
+          <p>0</p>
+        </div>
+
+        <div class="stat-card" id="bookedContainers">
+          <h3>Booked Containers</h3>
+          <p>0</p>
+        </div>
+
+        <div class="stat-card" id="availableContainers">
+          <h3>Available Containers</h3>
+          <p>0</p>
+        </div>
+      </div>
+
+      <!-- Farmer Booking Records Table -->
+      <div class="booking-records">
+        <h2>Farmer Bookings</h2>
+        <table id="bookingTable">
+          <thead>
+            <tr>
+              <th>Booking ID</th>
+              <th>Photo</th>
+              <th>Name</th>
+              <th>Contact</th>
+              <th>Address</th>
+              <th>Land (ha)</th>
+              <th>Estimated Paddy (kg)</th>
+              <th>Container Size</th>
+              <th>Containers Required</th>
+              <th>Booking Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Populated dynamically via admin_dashboard.js -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script src="admin_dashboard.js"></script>
+  </body>
+</html>

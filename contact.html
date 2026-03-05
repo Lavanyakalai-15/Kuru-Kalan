@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Contact & Centers - Kuru Kalan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header class="gov-header">
+    <h1>🌾 Kuru Kalan</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="book.html">Book a Slot</a>
+      <a href="admin-login.html">Admin Login</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <!-- MAP SECTION -->
+  <section class="top-map">
+    <div id="map"></div>
+  </section>
+  <br />
+  <!-- CONTACT + ADDRESS SECTION -->
+  <section class="contact-section">
+    <div class="contact-left">
+      <h2>Send a Message</h2>
+      <form>
+        <input type="text" placeholder="Name" required />
+        <input type="email" placeholder="Email Address" required />
+        <input type="text" placeholder="Phone Number" />
+        <input type="text" placeholder="Subject" />
+        <textarea placeholder="Message" rows="4"></textarea>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="department-section">
+    <h2>Department of Agriculture</h2>
+
+    <div class="department-details">
+      <p>
+        <span>Address:</span> Wallajah Road, Chepauk,<br />
+        Chennai, Tamil Nadu 600005
+      </p>
+
+      <p><span>Phone:</span> 044-28583323</p>
+      <p><span>Email:</span> support@kurukalan.gov.in</p>
+      <p><span>Website:</span> www.kurukalan.gov.in</p>
+    </div>
+  </section>
+
+  <!-- CENTERS TABLE -->
+  <section class="centers-table-section">
+    <h2>Storage Centers Contact List</h2>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>S.No</th>
+            <th>District</th>
+            <th>Center Name</th>
+            <th>Available Containers</th>
+            <th>Mobile</th>
+          </tr>
+        </thead>
+        <tbody id="centerTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>© 2026 Government of Tamil Nadu | Kuru Kalan Project</footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <script>
+    let map = L.map("map").setView([13.0827, 80.2707], 7);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap contributors",
+    }).addTo(map);
+
+    async function loadCenters() {
+      try {
+        const res = await fetch("/api/centers");
+        const centers = await res.json();
+
+        const tableBody = document.getElementById("centerTableBody");
+
+        centers.forEach((center, index) => {
+          tableBody.innerHTML += `
+            <tr>
+              <td>${index + 1}</td>
+              <td>${center.district}</td>
+              <td>${center.center_name}</td>
+              <td>${center.available_containers}</td>
+              <td>+91 9000000000</td>
+            </tr>
+          `;
+
+          const marker = L.marker([center.latitude, center.longitude]).addTo(
+            map,
+          );
+
+          marker.bindPopup(`
+            <b>${center.center_name}</b><br>
+            ${center.address}<br>
+            Available: ${center.available_containers}
+          `);
+        });
+      } catch (error) {
+        console.error("Error loading centers:", error);
+      }
+    }
+
+    loadCenters();
+  </script>
+</body>
+
+</html>
